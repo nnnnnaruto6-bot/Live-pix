@@ -1,0 +1,16 @@
+{
+  "name": "tiktok-live-penalty",
+  "version": "1.0.0",
+  "description": "Jogo de pênaltis 2D automatizado para TikTok LIVE (Canvas + Node + WebSocket).",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js"
+  },
+  "engines": { "node": ">=18" },
+  "optionalDependencies": {
+    "tiktok-live-connector": "^2.0.0"
+  },
+  "license": "UNLICENSED",
+  "private": true
+}

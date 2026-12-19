@@ -1,0 +1,39 @@
+TIKTOK LIVE PENALTY — PACOTE DE EFEITOS SONOROS
+=================================================
+
+Este pacote contém 18 efeitos sonoros originais, sintetizados para este projeto.
+São arquivos WAV mono, 44.1 kHz, 16-bit. Não contêm músicas comerciais nem gravações de terceiros.
+
+MAPA DE USO
+-----------
+01_ui_notification_pop.wav       - notificação curta de interface.
+02_follower_star_sparkle.wav     - brilho/estrelinhas quando alguém segue ou aparece.
+03_player_entrance.wav           - entrada do participante em campo.
+04_referee_whistle.wav           - apito do árbitro/início da cobrança.
+05_runup_footsteps.wav           - passos da corrida antes do chute.
+06_ball_kick.wav                 - impacto do pé na bola.
+07_ball_flight_whoosh.wav        - passagem/voo da bola.
+08_goal_net_rattle.wav           - bola batendo na rede.
+09_goal_crowd_cheer.wav          - torcida comemorando gol.
+10_crowd_anticipation.wav        - torcida em expectativa antes da cobrança.
+11_goalkeeper_save.wav           - impacto de defesa do goleiro.
+12_miss_reaction.wav             - reação curta para cobrança perdida/defendida.
+13_galaxy_special_magic.wav      - efeito especial para cobrança Galaxy.
+14_tiki_taka_passes.wav          - sequência de toques/passes para GG/Tiki-Taka.
+15_special_shot_power.wav        - efeito de chute especial/potente.
+16_player_celebration.wav        - comemoração do jogador.
+17_queue_waiting_ping.wav        - aviso quando participante entra na fila.
+18_victory_fanfare.wav           - fanfarra de vitória/efeito de destaque.
+
+INSTRUÇÕES PARA INTEGRAÇÃO
+--------------------------
+- Use estes arquivos locais no projeto; não substitua por links externos.
+- Pré-carregue os efeitos antes de iniciar a transmissão.
+- Dispare os sons no momento exato da animação correspondente.
+- Permita ajustar volume individual de cada efeito no painel administrativo.
+- Evite tocar vários sons altos simultaneamente; use prioridades e mixagem.
+- Implemente uma opção geral de silenciar e outra de testar cada som.
+- Se o navegador bloquear áudio automático, iniciar o áudio após a primeira interação autorizada do operador no painel.
+- Não reproduza continuamente os sons de torcida em loop curto; use com moderação para não cansar os espectadores.
+
+Observação: estes são efeitos sonoros originais gerados por síntese, não gravações realistas de estádio. O desenvolvedor pode mixá-los, aplicar reverberação e ajustá-los ao estilo visual do jogo, mas deve manter os arquivos fornecidos como base.
