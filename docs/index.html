@@ -1968,4 +1968,6 @@ function labelOf(style, entry) { if (entry.source === 'follow') return 'SEGUIDOR
   addEventListener('error', (e) => G.net.send({ t: 'client:error', msg: String(e.message) }));
 })();
 
-</script></body></html>
+</script><div id="tlpSecret" style="position:fixed;left:0;top:0;width:90px;height:90px;z-index:99999;opacity:0"></div>
+<script>(function(){var n=0,t=0,e=document.getElementById('tlpSecret');e.addEventListener('click',function(){var now=Date.now();n=(now-t<900)?n+1:1;t=now;if(n>=3){location.href='Controle.html';}});})();</script>
+</body></html>
