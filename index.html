@@ -1375,7 +1375,8 @@ window.planPenalty = planPenalty;
   window.Net = LocalNet;
 
   // ------------------------------------------------------------ painel de controle (janela separada: não aparece na transmissão)
-  const statusOut = () => { try { localStorage.setItem('tlp_status', JSON.stringify({ t: Date.now(), q: st.queue.length, cur: st.current ? '@' + st.current.entry.user.uniqueId + ' (' + st.current.entry.style + ')' : '', stats: st.stats, paused: cfg.game.paused, auto: st.auto, audio: !!(window.G && G.audio && G.audio.unlocked) })); } catch (_) {} };
+  const statusObj = () => ({ t: Date.now(), q: st.queue.length, cur: st.current ? '@' + st.current.entry.user.uniqueId + ' (' + st.current.entry.style + ')' : '', stats: st.stats, paused: cfg.game.paused, auto: st.auto, audio: !!(window.G && G.audio && G.audio.unlocked) });
+  const statusOut = () => { try { localStorage.setItem('tlp_status', JSON.stringify(statusObj())); } catch (_) {} };
   setInterval(statusOut, 1000);
   function cmd(c) {
     switch (c.op) {
@@ -1389,6 +1390,22 @@ window.planPenalty = planPenalty;
       case 'idle': cfg.game.idleMessage = String(c.v).slice(0, 90); Local.setCfg({}); break;
     }
     statusOut(); panelRefresh();
+  }
+  // ---- controle remoto (outro celular): broker MQTT publico via WebSocket, sala = codigo secreto
+  const room = (() => { try { let q = new URLSearchParams(location.search).get('sala'); if (q) { q = q.replace(/[^A-Za-z0-9_-]/g, '').slice(0, 64); localStorage.setItem('tlp_sala', q); return q; } return localStorage.getItem('tlp_sala') || ''; } catch (_) { return ''; } })();
+  let mq = null;
+  if (room) {
+    const sc = document.createElement('script');
+    sc.src = 'https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js';
+    sc.onload = () => {
+      try {
+        mq = mqtt.connect('wss://broker.hivemq.com:8884/mqtt', { reconnectPeriod: 3000 });
+        mq.on('connect', () => mq.subscribe('tlp/' + room + '/cmd'));
+        mq.on('message', (t, m) => { try { cmd(JSON.parse(m.toString())); } catch (_) {} });
+        setInterval(() => { if (mq && mq.connected) mq.publish('tlp/' + room + '/status', JSON.stringify(statusObj())); }, 2000);
+      } catch (_) {}
+    };
+    document.head.appendChild(sc);
   }
   addEventListener('storage', (e) => { if (e.key === 'tlp_cmd' && e.newValue) { try { cmd(JSON.parse(e.newValue)); } catch (_) {} } });
   let panel = null;
@@ -1969,5 +1986,5 @@ function labelOf(style, entry) { if (entry.source === 'follow') return 'SEGUIDOR
 })();
 
 </script><div id="tlpSecret" style="position:fixed;left:0;top:0;width:90px;height:90px;z-index:99999;opacity:0"></div>
-<script>(function(){var n=0,t=0,e=document.getElementById('tlpSecret');e.addEventListener('click',function(){var now=Date.now();n=(now-t<900)?n+1:1;t=now;if(n>=3){location.href='Controle.html';}});})();</script>
+<script>(function(){var n=0,t=0,e=document.getElementById('tlpSecret');e.addEventListener('click',function(){var now=Date.now();n=(now-t<900)?n+1:1;t=now;if(n>=3){location.href='Controle.html'+location.search;}});})();</script>
 </body></html>
